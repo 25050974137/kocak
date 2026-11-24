@@ -5,6 +5,7 @@ create table if not exists public.reports (
   title text not null,
   category text not null,
   location text not null,
+  house_number text,
   description text,
   status text not null default 'Menunggu',
   photo_name text,
@@ -13,7 +14,8 @@ create table if not exists public.reports (
 );
 
 alter table public.reports
-  add column if not exists photo_path text;
+  add column if not exists photo_path text,
+  add column if not exists house_number text;
 
 alter table public.reports enable row level security;
 

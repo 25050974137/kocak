@@ -86,6 +86,7 @@ function App() {
     judul: '',
     kategori: '',
     lokasi: '',
+    nomorRumah: '',
     deskripsi: '',
     tampilkanDiPeta: false
   })
@@ -183,6 +184,7 @@ function App() {
         }),
         status: item.status,
         lokasi: item.location,
+        nomorRumah: item.house_number,
         deskripsi: item.description,
         foto: item.photo_name,
         latitude: item.latitude,
@@ -445,6 +447,7 @@ function App() {
       title: form.judul,
       category: form.kategori,
       location: form.lokasi,
+      house_number: form.nomorRumah.trim() || null,
       description: form.deskripsi,
       latitude: selectedLocation.latitude,
       longitude: selectedLocation.longitude,
@@ -472,6 +475,7 @@ function App() {
       judul: '',
       kategori: '',
       lokasi: '',
+      nomorRumah: '',
       deskripsi: '',
       tampilkanDiPeta: false
     })
@@ -499,6 +503,7 @@ function App() {
         }),
         status: item.status,
         lokasi: item.location,
+        nomorRumah: item.house_number,
         deskripsi: item.description,
         foto: item.photo_name,
         latitude: item.latitude,
@@ -963,6 +968,24 @@ function App() {
                 </div>
 
                 <div>
+                  <label className="block font-semibold text-sm mb-2" htmlFor="nomor-rumah">
+                    Nomor Rumah (Opsional)
+                  </label>
+                  <input
+                    id="nomor-rumah"
+                    name="nomorRumah"
+                    value={form.nomorRumah}
+                    onChange={ubahForm}
+                    maxLength={40}
+                    placeholder="Isi jika pengaduan berkaitan dengan rumah"
+                    className="w-full border border-slate-200 rounded-xl px-4 py-3 outline-none"
+                  />
+                  <p className="mt-2 text-xs text-slate-500">
+                    Nomor rumah hanya dapat dilihat oleh Anda dan admin.
+                  </p>
+                </div>
+
+                <div>
                   <label className="block font-semibold text-sm mb-2">Titik Lokasi Kejadian</label>
                   <p className="text-sm text-slate-500 mb-3">
                     Klik lokasi kejadian pada peta. Titik harus berada di dalam Royal Ketintang Regency.
@@ -1121,6 +1144,9 @@ function App() {
                   <p className="mt-3 font-semibold">{detail.judul}</p>
                   <p className="text-sm mt-2">Kategori: {detail.kategori}</p>
                   <p className="text-sm mt-2">Lokasi: {detail.lokasi}</p>
+                  {detail.nomorRumah && (
+                    <p className="text-sm mt-2">Nomor rumah: {detail.nomorRumah}</p>
+                  )}
                   <p className="text-sm mt-2">Deskripsi: {detail.deskripsi || 'Data contoh'}</p>
                   <p className="text-sm mt-2">Status: {detail.status}</p>
                   <p className="text-xs text-slate-500 mt-2">Tanggal: {detail.tanggal}</p>

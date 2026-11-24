@@ -42,7 +42,7 @@ function AdminDashboard({ adminEmail, onSignOut }) {
     const loadReports = async () => {
       const { data, error } = await supabase
         .from('reports')
-        .select('id,code,title,category,location,description,status,latitude,longitude,photo_name,photo_path,created_at')
+        .select('id,code,title,category,location,house_number,description,status,latitude,longitude,photo_name,photo_path,created_at')
         .order('created_at', { ascending: false })
 
       if (!active) return
@@ -121,7 +121,8 @@ function AdminDashboard({ adminEmail, onSignOut }) {
         report.code,
         report.title,
         report.category,
-        report.location
+        report.location,
+        report.house_number
       ].some(value => value?.toLowerCase().includes(normalizedSearch))
 
       return matchesStatus && matchesSearch
@@ -369,6 +370,11 @@ function AdminDashboard({ adminEmail, onSignOut }) {
                       <td className="px-4 py-4 text-sm">
                         <p className="font-medium">{report.category}</p>
                         <p className="mt-1 text-slate-500">{report.location}</p>
+                        {report.house_number && (
+                          <p className="mt-1 font-medium text-slate-700">
+                            Nomor rumah: {report.house_number}
+                          </p>
+                        )}
                       </td>
                       <td className="whitespace-nowrap px-4 py-4 text-sm text-slate-500">
                         {new Date(report.created_at).toLocaleString('id-ID')}
